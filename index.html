@@ -505,6 +505,7 @@
 .av-slot img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:2rem;border:3px solid #c68e4b;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 40px rgba(198,142,75,.15)}
 img.lg[src*="simple-icons"],img.lg[src*="apachekafka"]{filter:brightness(0) invert(.82)}
 section:not(.hero){padding-left:8%!important;padding-right:8%!important}
+img.lg2[src*="simple-icons"],img.lg2[src*="apachekafka"]{filter:brightness(0) invert(.82);opacity:.85}
 </style>
 </head>
 <body>
@@ -542,7 +543,8 @@ section:not(.hero){padding-left:8%!important;padding-right:8%!important}
         </div>
     </section>
 
-    <section id="about">
+    <div id="mq" class="mq" aria-hidden="true"></div>
+<section id="about">
         <h2 class="section-title">About <span>Me</span></h2>
         <div class="info-grid">
             <div class="info-card">
