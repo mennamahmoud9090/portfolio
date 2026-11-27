@@ -1172,8 +1172,8 @@ addEventListener('resize',function(){build();go(0)});build();go(0)})();
 <style id="dockcss">
 #dock{position:fixed;left:0;bottom:0;width:min(14vw,15rem);aspect-ratio:600/598;z-index:40;pointer-events:none;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .5s ease;visibility:hidden}
 #dock.on{opacity:1;visibility:visible}
-#dock img{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;-webkit-user-drag:none}
-#dock img.on{opacity:1}
+#dock img{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;-webkit-user-drag:none;transition:opacity 0s .2s}
+#dock img.on{opacity:1;z-index:2;transition:opacity .2s ease}
 #dock #dkhand{transform-origin:20% 62.2%}
 #dock.wv #dkhand{animation:dkwave 2.4s ease-in-out forwards}
 @keyframes dkwave{0%{transform:rotate(0)}15%{transform:rotate(-13deg)}35%{transform:rotate(11deg)}55%{transform:rotate(-13deg)}75%{transform:rotate(11deg)}100%{transform:rotate(0)}}
@@ -1183,11 +1183,11 @@ addEventListener('resize',function(){build();go(0)});build();go(0)})();
 function load(){if(ld)return;ld=true;Object.keys(A).forEach(function(k){var i=new Image();i.alt='';i.decoding='async';i.src=A[k];i.dataset.p=k;if(k==='hand')i.id='dkhand';P[k]=i;d.appendChild(i)});P.center.classList.add('on')}
 function show(n){if(n===cur)return;cur=n;for(var k in P){if(k==='hand')continue;P[k].classList.toggle('on',k===n)}}
 function gz(){var r=d.getBoundingClientRect(),cx=r.left+r.width*.47,cy=r.top+r.height*.27,dx=mx-cx,dy=my-cy,tx=innerWidth*.1,ty=innerHeight*.12;var h=dx<-tx?'left':dx>tx?'right':'',v=dy<-ty?'up':dy>ty*1.6?'down':'';return(v+h)||'center'}
-var gt=0,mvg=false;function upd(){if(!on||wave||brow)return;show(mvg?gz():'center')}
-function stopWave(){if(!wave)return;wave=false;d.classList.remove('wv');P.hand.classList.remove('on');show('center');cur='';upd()}
+var gt=0,mvg=false,it=0;var GL=['right','right','left','left','upright','upleft','down','up','downright','downleft'];function sched(){clearTimeout(it);if(rm)return;it=setTimeout(glance,1000+Math.random()*1800)}function glance(){if(!on||wave||mvg){sched();return}show(GL[Math.floor(Math.random()*GL.length)]);it=setTimeout(function(){if(!mvg&&!wave&&on)show('center');sched()},650+Math.random()*750)}function upd(){if(!on||wave||brow)return;show(mvg?gz():'center')}
+function stopWave(){if(!wave)return;wave=false;d.classList.remove('wv');P.hand.classList.remove('on');show('center');cur='';upd();sched()}
 function idle(){clearTimeout(wt);wt=setTimeout(function(){if(!on||brow)return;wave=true;cur='wavebase';for(var k in P){if(k!=='hand')P[k].classList.toggle('on',k==='wavebase')}P.hand.classList.add('on');if(!rm)d.classList.add('wv');setTimeout(function(){if(wave){stopWave()}},rm?1400:2600)},7000)}
-function moved(e){if(e&&e.clientX!=null){mx=e.clientX;my=e.clientY}mvg=true;clearTimeout(gt);gt=setTimeout(function(){mvg=false;upd()},500);stopWave();upd();idle()}
-function chk(){var s=scrollY>innerHeight*.6;if(s===on)return;on=s;if(on){load();d.classList.add('on');upd();idle()}else{d.classList.remove('on');clearTimeout(wt);stopWave()}}
+function moved(e){if(e&&e.clientX!=null){mx=e.clientX;my=e.clientY}mvg=true;clearTimeout(gt);gt=setTimeout(function(){mvg=false;upd();sched()},500);clearTimeout(it);stopWave();upd();idle()}
+function chk(){var s=scrollY>innerHeight*.6;if(s===on)return;on=s;if(on){load();d.classList.add('on');upd();idle();sched()}else{d.classList.remove('on');clearTimeout(wt);clearTimeout(it);stopWave()}}
 addEventListener('mousemove',moved,{passive:true});addEventListener('pointermove',moved,{passive:true});
 addEventListener('scroll',function(){chk();if(on){stopWave();idle()}},{passive:true});
 addEventListener('pointerdown',function(){if(!on)return;stopWave();idle()},{passive:true});
