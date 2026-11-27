@@ -446,29 +446,114 @@
 @media (min-width:1000px){.badge-stage{left:4rem}}
 @media (min-width:1200px){html{font-size:calc(16px + (100vw - 1200px)*0.004)}body{font-size:1.02rem}.hero h1{font-size:3.5rem!important}.hero h2{font-size:1.55rem!important}.hero p{font-size:1.08rem!important}.hero .btn{font-size:1rem!important;padding:.8rem 2rem!important}.section-title{font-size:2.4rem}}
 .talk-title{font-size:clamp(3.2rem,8vw,6.5rem)!important}.talk-sub{font-size:1.1rem!important}.talk-btn{font-size:1.05rem!important}
+/* v5: avatar hero, calmer type, compact layout */
+#avatar{position:fixed;left:0;top:0;z-index:40;pointer-events:none;will-change:transform;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5));transition:opacity .4s}
+#avatar svg{width:100%;height:100%;overflow:visible}
+#avatar .lid{transform:scaleY(0)}
+#avatar.hop svg{animation:hop .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-26px) scale(.96,1.05)}55%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
+.hero{display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center;gap:2.2rem!important;padding:5.5rem 5% 3rem!important;min-height:100vh;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse 38% 55% at 50% 52%,rgba(198,142,75,.22),transparent 70%),radial-gradient(circle at 50% 0%,rgba(45,36,30,.8),rgba(18,14,12,1) 75%)!important}
+.av-slot{width:21rem;height:24.6rem}
+.hero-left{text-align:right;justify-self:end}.hero-right{text-align:left;justify-self:start;max-width:30rem}
+.hero-left h1{font-size:3rem!important;line-height:1.08}
+.hero-left h2{font-size:1.25rem!important;margin-top:.8rem}
+.hero-right p{font-size:1rem!important;line-height:1.7;margin-bottom:1.4rem!important}
+.hero .btn{font-size:.95rem!important;padding:.7rem 1.7rem!important}
+.hero-links{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero h1 .w{display:inline-block}
+@media (min-width:1200px){
+ html{font-size:calc(15px + (100vw - 1200px)*0.003)}body{font-size:1rem}
+ section:not(.hero){padding-left:12%!important;padding-right:12%!important;padding-top:4rem!important;padding-bottom:4rem!important}
+ .section-title{font-size:2.1rem!important;margin-bottom:2.2rem!important}
+ .stages,.ops{max-width:none!important}
+}
+.stage p{display:none}.stage{padding:1.1rem 1.1rem 1rem!important}.stage h3{font-size:1.1rem!important}.stage-ic{width:2.8rem!important;height:2.8rem!important;margin-bottom:.6rem!important}
+#track .section-title+p,#track .track-sub{margin-bottom:1.4rem!important}
+#contact{padding:3.5rem 12% 2rem!important}
+.talk-title{font-size:2.4rem!important;margin-bottom:.6rem!important}
+.talk-sub{font-size:.98rem!important;margin-bottom:1.4rem!important}
+.talk-row{display:flex;justify-content:center;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.talk-row>a:not(.btn){color:var(--accent-gold);font-size:1.9rem}
+.talk-btn{font-size:.95rem!important;padding:.75rem 1.7rem!important}
+.talk-copy{margin-top:1.8rem;color:var(--text-dim);font-size:.85rem}
+@media (max-width:999px){.hero{grid-template-columns:1fr!important;text-align:center;padding-top:6rem!important;min-height:auto}.hero-left,.hero-right{text-align:center;justify-self:center}.av-slot{width:15rem;height:17.6rem;margin:0 auto;order:-1}.hero-links{justify-content:center}.hero-left h1{font-size:2.3rem!important}}
+
+.lg{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.4em;object-fit:contain}
+.chips span,.ops b{display:inline-flex;align-items:center;transition:transform .25s,background .25s,box-shadow .25s}
+.chips span:hover,.ops b:hover{transform:translateY(-3px) scale(1.05);background:rgba(198,142,75,.25);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.chips.sk{margin-top:.5rem;gap:.45rem}
+.chips.sk span{font-size:.82rem}
+.mq{overflow:hidden;padding:1.1rem 0;border-block:1px solid rgba(198,142,75,.18);background:rgba(18,14,12,.6);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);position:relative;z-index:2}
+.mqt{display:flex;gap:3.2rem;width:max-content;animation:mqm 38s linear infinite}
+.lg2{height:34px;width:34px;object-fit:contain;filter:grayscale(.6) brightness(1.1);opacity:.85;transition:.3s}
+.lg2:hover{filter:none;opacity:1;transform:scale(1.2)}
+@keyframes mqm{to{transform:translateX(-50%)}}
+.stage-ic{animation:flt 4s ease-in-out infinite}.stage:nth-child(2n) .stage-ic{animation-delay:-1.5s}
+@keyframes flt{50%{transform:translateY(-6px)}}
+.section-title span{background:linear-gradient(90deg,#c68e4b,#f2d29b,#c68e4b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shn 6s linear infinite}
+@keyframes shn{to{background-position:-200% 0}}
+.info-card,.project-card,.skill-card,.timeline-item{transition:transform .35s,box-shadow .35s,border-color .35s}
+.project-card:hover,.skill-card:hover{box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(198,142,75,.5)}
 </style>
 </head>
 <body>
     <div id="progress"></div>
     <canvas id="bg-canvas"></canvas>
 
+    <div id="avatar" aria-hidden="true"><svg id="avSvg" viewBox="0 0 400 470" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="gScarf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2a95f"/><stop offset="1" stop-color="#b87a3a"/></linearGradient>
+<linearGradient id="gBlouse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f4ee"/><stop offset="1" stop-color="#ddd3c4"/></linearGradient>
+<radialGradient id="gSkin" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#f6d3b3"/><stop offset="1" stop-color="#e9b78f"/></radialGradient>
+<radialGradient id="gFace" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffe6cc"/><stop offset=".55" stop-color="#f1c29c"/><stop offset="1" stop-color="#cf9470"/></radialGradient>
+<linearGradient id="gNeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9805c"/><stop offset="1" stop-color="#e3b18a"/></linearGradient>
+<radialGradient id="gHi" cx=".3" cy=".2" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gFold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e3f12" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#6e3f12" stop-opacity=".5"/></linearGradient>
+<radialGradient id="gIris" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#3a2212"/></radialGradient>
+<filter id="fBlur"><feGaussianBlur stdDeviation="6"/></filter><filter id="fBlur2"><feGaussianBlur stdDeviation="2"/></filter>
+<clipPath id="cL"><ellipse cx="166" cy="190" rx="17" ry="11"/></clipPath>
+<clipPath id="cR"><ellipse cx="234" cy="190" rx="17" ry="11"/></clipPath>
+</defs>
+<ellipse cx="200" cy="462" rx="170" ry="16" fill="#000" opacity=".35" filter="url(#fBlur)"/><g id="avBody"><path d="M20 470 C20 395 105 352 200 348 C295 352 380 395 380 470Z" fill="url(#gBlouse)"/>
+<path d="M20 470 C20 395 105 352 200 348 C295 352 380 395 380 470Z" fill="url(#gFold)" opacity=".5"/><path d="M60 440 C90 400 130 380 160 372 M340 440 C310 400 270 380 240 372" stroke="#b9a98f" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="262" cy="392" r="7" fill="#c9a24b"/><circle cx="260" cy="390" r="2.5" fill="#fff" opacity=".7"/><path d="M180 372 Q178 410 172 430 M220 372 Q222 410 228 430" stroke="#d8b25a" stroke-width="1.6" fill="none"/><circle cx="172" cy="432" r="3.5" fill="#c0392b"/><circle cx="228" cy="432" r="3.5" fill="#c0392b"/><path d="M150 350 C165 395 235 395 250 350 C230 372 170 372 150 350Z" fill="#cfc3b2" opacity=".55"/></g>
+<g id="avHead">
+<path d="M200 14 C108 14 62 92 62 186 C62 262 72 318 40 392 C105 428 158 392 200 396 C242 392 295 428 360 392 C328 318 338 262 338 186 C338 92 292 14 200 14Z" fill="url(#gScarf)"/>
+<path d="M62 186 C62 92 108 14 200 14 C150 40 110 100 110 190 C110 280 90 340 40 392 C75 330 62 262 62 186Z" fill="#6e3f12" opacity=".35"/><path d="M338 186 C338 262 325 330 360 392 C310 340 290 280 290 190 C290 100 250 40 200 14 C292 14 338 92 338 186Z" fill="#6e3f12" opacity=".25"/><ellipse cx="150" cy="70" rx="55" ry="28" fill="url(#gHi)" transform="rotate(-25 150 70)"/><path d="M120 120 C110 200 100 300 70 380 M280 120 C290 200 300 300 330 380 M200 396 C190 350 180 330 150 300 M200 396 C210 350 220 330 250 300" stroke="#9a6128" stroke-width="3" fill="none" opacity=".28" stroke-linecap="round"/>
+<path d="M200 58 C136 58 106 110 106 182 C106 258 148 318 200 322 C252 318 294 258 294 182 C294 110 264 58 200 58Z" fill="#efe0c6"/>
+<path d="M150 300 C150 345 250 345 250 300Z" fill="url(#gNeck)"/><path d="M140 296 C150 340 250 340 260 296 C240 316 160 316 140 296Z" fill="#e6d3b3"/>
+<ellipse cx="200" cy="198" rx="76" ry="94" fill="url(#gFace)"/><path d="M126 190 C126 260 160 292 200 292 C240 292 274 260 274 190 C262 250 236 276 200 276 C164 276 138 250 126 190Z" fill="#b97d58" opacity=".28" filter="url(#fBlur2)"/><ellipse cx="170" cy="150" rx="34" ry="26" fill="url(#gHi)"/><path d="M126 150 C150 105 250 105 274 150 C250 135 150 135 126 150Z" fill="#9a6a40" opacity=".3" filter="url(#fBlur2)"/>
+<path d="M126 150 C150 98 250 98 274 150 C250 122 150 122 126 150Z" fill="#efe0c6"/>
+<path d="M126 150 C150 98 250 98 274 150" stroke="#d9c4a0" stroke-width="2" fill="none"/>
+<path d="M144 164 Q166 152 188 162" stroke="#3a2417" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M212 162 Q234 152 256 164" stroke="#3a2417" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<g id="eyeL"><ellipse cx="166" cy="190" rx="17" ry="11" fill="#fff"/><g clip-path="url(#cL)"><g class="pup"><circle cx="166" cy="190" r="8.5" fill="url(#gIris)"/><circle cx="166" cy="190" r="4.2" fill="#140a05"/><circle cx="169" cy="187" r="2" fill="#fff"/></g></g><path d="M149 189 Q166 175 183 189" stroke="#2a170d" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse class="lid" cx="166" cy="190" rx="19" ry="12" fill="#f0c7a2"/></g>
+<g id="eyeR"><ellipse cx="234" cy="190" rx="17" ry="11" fill="#fff"/><g clip-path="url(#cR)"><g class="pup"><circle cx="234" cy="190" r="8.5" fill="url(#gIris)"/><circle cx="234" cy="190" r="4.2" fill="#140a05"/><circle cx="237" cy="187" r="2" fill="#fff"/></g></g><path d="M217 189 Q234 175 251 189" stroke="#2a170d" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse class="lid" cx="234" cy="190" rx="19" ry="12" fill="#f0c7a2"/></g>
+<path d="M146 178 Q166 166 186 178 M214 178 Q234 166 254 178" stroke="#b07a58" stroke-width="2" fill="none" opacity=".6"/><ellipse cx="204" cy="224" rx="9" ry="6" fill="#fff" opacity=".18"/><path d="M196 205 Q192 224 200 228 Q208 226 204 222" stroke="#d09770" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="150" cy="226" r="15" fill="#f08a7a" opacity=".22"/><circle cx="250" cy="226" r="15" fill="#f08a7a" opacity=".22"/>
+<path d="M170 250 Q200 278 230 250 Q200 262 170 250Z" fill="#c9605a"/><ellipse cx="206" cy="262" rx="10" ry="2.6" fill="#fff" opacity=".4"/>
+<path d="M172 251 Q200 276 228 251" stroke="#a84842" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</g></svg></div>
     <nav>
         <div class="logo">Mennatullah Mahmoud Saleh</div>
         <ul>
             <li><a href="#about">About</a></li>
-            <li><a href="#track">Track</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#courses">Education</a></li>
+            <li><a href="#track">Track</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
     <section class="hero">
-        <div class="hero-content">
+        <div class="hero-content hero-left">
             <h1>Mennatullah Mahmoud</h1>
             <h2>Data Engineer | <span class="rot" id="rot">Big Data Track</span></h2>
+        </div>
+        <div class="av-slot" id="avSlot" aria-hidden="true"></div>
+        <div class="hero-content hero-right">
             <p>
                 Final-year Statistics &amp; Computer Science student at Ain Shams University with hands-on experience from the <b>Samsung Innovation Campus</b> Big Data program. I build batch and real-time pipelines with <b>Python, SQL, Kafka, Spark, HDFS and Hive</b>, and use <b>Power BI</b> and machine learning to solve business problems.
             </p>
@@ -477,32 +562,10 @@
                 <a href="#contact" class="btn outline">Get In Touch</a>
             </div>
         </div>
-
-        <div class="hero-image-container">
-            <div class="badge-stage" id="badgeStage">
-                <div class="badge-swing" id="badgeSwing">
-                    <div class="lanyard"></div>
-                    <div class="clip"></div>
-                    <div class="badge" id="badge">
-                        <div class="badge-slot"></div>
-                        <div class="badge-top"><span>DATA ENGINEER</span><span>2026</span></div>
-                        <div class="badge-photo"><img src="my-photo.jpg" alt="Mennatullah Mahmoud Saleh" draggable="false"></div>
-                        <div class="badge-name">Mennatullah<br>Mahmoud Saleh</div>
-                        <div class="badge-role">Big Data &middot; Kafka &middot; Spark</div>
-                        <div class="badge-foot"><span>Ain Shams University</span><span>Samsung Innovation Campus</span></div>
-                        <div class="badge-icons">
-                            <a href="https://www.linkedin.com/in/mennamahmoud119990/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="https://github.com/mennamahmoud9090" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                            <a href="mailto:mennamahmoud119990@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="badge-hint">Drag the badge</div>
-            </div>
-        </div>
     </section>
 
-    <section id="about">
+    <div id="mq" class="mq" aria-hidden="true"></div>
+<section id="about">
         <h2 class="section-title">About <span>Me</span></h2>
         <div class="info-grid">
             <div class="info-card">
@@ -516,53 +579,7 @@
         </div>
     </section>
 
-    <section id="track">
-        <h2 class="section-title">Data Engineering <span>Pipeline</span></h2>
-        <p class="track-sub">How data moves through the platforms I build, from source to dashboard.</p>
-        <div class="stages">
-            <div class="stage">
-                <div class="stage-ic"><i class="fas fa-cloud-arrow-down"></i></div>
-                <div class="stage-n">01</div>
-                <h3>Sources</h3>
-                <div class="stage-sub">Data in</div>
-                <p>CSV and JSON files, REST APIs, MariaDB, weather API</p>
-                <div class="chips"><span>Files</span><span>APIs</span><span>MariaDB</span></div>
-            </div>
-            <div class="stage">
-                <div class="stage-ic"><i class="fas fa-bolt"></i></div>
-                <div class="stage-n">02</div>
-                <h3>Ingestion</h3>
-                <div class="stage-sub">Batch and streaming</div>
-                <p>Event streams and incremental loads into the lake</p>
-                <div class="chips"><span>Kafka</span><span>NiFi</span></div>
-            </div>
-            <div class="stage">
-                <div class="stage-ic"><i class="fas fa-gears"></i></div>
-                <div class="stage-n">03</div>
-                <h3>Processing</h3>
-                <div class="stage-sub">Clean and transform</div>
-                <p>Batch jobs and real-time micro-batches</p>
-                <div class="chips"><span>PySpark</span><span>Spark SQL</span><span>Structured Streaming</span></div>
-            </div>
-            <div class="stage">
-                <div class="stage-ic"><i class="fas fa-warehouse"></i></div>
-                <div class="stage-n">04</div>
-                <h3>Storage</h3>
-                <div class="stage-sub">Lake and warehouse</div>
-                <p>Raw to curated layers, Star Schema models</p>
-                <div class="chips"><span>HDFS</span><span>MinIO</span><span>Hive</span><span>Snowflake</span></div>
-            </div>
-            <div class="stage">
-                <div class="stage-ic"><i class="fas fa-chart-pie"></i></div>
-                <div class="stage-n">05</div>
-                <h3>Serving</h3>
-                <div class="stage-sub">Insights</div>
-                <p>Dashboards and models for decisions</p>
-                <div class="chips"><span>Power BI</span><span>Streamlit</span><span>ML</span></div>
-            </div>
-        </div>
-        <div class="ops"><i class="fas fa-diagram-project"></i><span>Orchestration and delivery</span><b>Airflow</b><b>Docker</b><b>Git</b><b>Medallion (Bronze / Silver / Gold)</b></div>
-    </section>
+    
 
     <section id="experience" style="background-color: #120e0c;">
         <h2 class="section-title"><span>Experience</span></h2>
@@ -731,22 +748,68 @@
         </div>
     </section>
 
+    <section id="track">
+        <h2 class="section-title">Data Engineering <span>Pipeline</span></h2>
+        <p class="track-sub">How data moves through the platforms I build, from source to dashboard.</p>
+        <div class="stages">
+            <div class="stage">
+                <div class="stage-ic"><i class="fas fa-cloud-arrow-down"></i></div>
+                <div class="stage-n">01</div>
+                <h3>Sources</h3>
+                <div class="stage-sub">Data in</div>
+                <p>CSV and JSON files, REST APIs, MariaDB, weather API</p>
+                <div class="chips"><span>Files</span><span>APIs</span><span>MariaDB</span></div>
+            </div>
+            <div class="stage">
+                <div class="stage-ic"><i class="fas fa-bolt"></i></div>
+                <div class="stage-n">02</div>
+                <h3>Ingestion</h3>
+                <div class="stage-sub">Batch and streaming</div>
+                <p>Event streams and incremental loads into the lake</p>
+                <div class="chips"><span>Kafka</span><span>NiFi</span></div>
+            </div>
+            <div class="stage">
+                <div class="stage-ic"><i class="fas fa-gears"></i></div>
+                <div class="stage-n">03</div>
+                <h3>Processing</h3>
+                <div class="stage-sub">Clean and transform</div>
+                <p>Batch jobs and real-time micro-batches</p>
+                <div class="chips"><span>PySpark</span><span>Spark SQL</span><span>Structured Streaming</span></div>
+            </div>
+            <div class="stage">
+                <div class="stage-ic"><i class="fas fa-warehouse"></i></div>
+                <div class="stage-n">04</div>
+                <h3>Storage</h3>
+                <div class="stage-sub">Lake and warehouse</div>
+                <p>Raw to curated layers, Star Schema models</p>
+                <div class="chips"><span>HDFS</span><span>MinIO</span><span>Hive</span><span>Snowflake</span></div>
+            </div>
+            <div class="stage">
+                <div class="stage-ic"><i class="fas fa-chart-pie"></i></div>
+                <div class="stage-n">05</div>
+                <h3>Serving</h3>
+                <div class="stage-sub">Insights</div>
+                <p>Dashboards and models for decisions</p>
+                <div class="chips"><span>Power BI</span><span>Streamlit</span><span>ML</span></div>
+            </div>
+        </div>
+        <div class="ops"><i class="fas fa-diagram-project"></i><span>Orchestration and delivery</span><b>Airflow</b><b>Docker</b><b>Git</b><b>Medallion (Bronze / Silver / Gold)</b></div>
+    </section>
+
     <section id="contact">
         <div class="talk">
-            <p class="talk-kicker">Open to data engineering internships and graduate roles</p>
             <h2 class="talk-title">Let&rsquo;s <span>talk</span></h2>
-            <p class="talk-sub">Based in Cairo, Egypt. Arabic (native), English (professional working proficiency).</p>
-            <a href="mailto:mennamahmoud119990@gmail.com" class="btn talk-btn">mennamahmoud119990@gmail.com</a>
-            <div class="talk-links">
+            <p class="talk-sub">Open to data engineering internships and graduate roles. Based in Cairo, Egypt. Arabic (native), English (professional working proficiency).</p>
+            <div class="talk-row">
+                <a href="mailto:mennamahmoud119990@gmail.com" class="btn talk-btn">mennamahmoud119990@gmail.com</a>
                 <a href="https://www.linkedin.com/in/mennamahmoud119990/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
                 <a href="https://github.com/mennamahmoud9090" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
             </div>
+            <p class="talk-copy">&copy; 2026 Mennatullah Mahmoud Saleh</p>
         </div>
     </section>
 
-    <footer style="text-align: center; padding: 2rem; border-top: 1px solid var(--secondary-bg); font-size: 0.9rem; color: var(--text-dim);">
-        &copy; 2026 Mennatullah Mahmoud Saleh
-    </footer>
+    
 
 <script>
 (function(){
@@ -831,6 +894,62 @@ var hc=document.querySelector('.hero-content');
 h.addEventListener('mousemove',function(e){var r=h.getBoundingClientRect();var x=e.clientX-r.left,y=e.clientY-r.top;
 sp.style.background='radial-gradient(520px circle at '+x+'px '+y+'px,rgba(198,142,75,.16),transparent 70%)';
 if(hc){var dx=(x/r.width-.5)*-14,dy=(y/r.height-.5)*-10;hc.style.translate=dx+'px '+dy+'px';}});
+})();
+</script>
+<script>
+(function(){
+var av=document.getElementById('avatar'),slot=document.getElementById('avSlot');if(!av||!slot)return;
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var head=document.getElementById('avHead'),body=document.getElementById('avBody');
+var pups=av.querySelectorAll('.pup'),lids=av.querySelectorAll('.lid');
+var secs=[].slice.call(document.querySelectorAll('section:not(.hero)'));
+var mx=innerWidth/2,my=innerHeight/3,cur=null,lastSide='',px=0,py=0,blink=0,nextBlink=performance.now()+2500;
+addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});
+function side(){var mid=scrollY+innerHeight*0.5,idx=0;secs.forEach(function(s,i){if(s.offsetTop<=mid)idx=i;});return idx%2===0?'L':'R';}
+function tick(t){
+ var vw=innerWidth,vh=innerHeight,r=slot.getBoundingClientRect(),narrow=vw<1000;
+ var inHero=r.bottom>140&&scrollY<vh*0.7;
+ var tx,ty,ts,op=1;
+ if(inHero){ts=r.width;tx=r.left+r.width/2;ty=r.top+ts*1.175/2;}
+ else{ts=narrow?0:vw>=1200?150:120;op=narrow?0:1;var sd=side(),g=vw*0.06+ts/2+6;tx=sd==='L'?g+4:vw-g-4;ty=vh-ts*1.175/2-18;
+  if(sd!==lastSide){lastSide=sd;av.classList.remove('hop');void av.offsetWidth;if(!RM)av.classList.add('hop');}}
+ if(inHero)lastSide='';
+ if(!cur)cur={x:tx,y:ty,s:ts||r.width};
+ var k=RM?1:inHero?0.35:0.09;
+ var ox=cur.x;cur.x+=(tx-cur.x)*k;cur.y+=(ty-cur.y)*k;cur.s+=((ts||cur.s)-cur.s)*k;
+ var vx=cur.x-ox,rot=Math.max(-10,Math.min(10,vx*0.25));
+ av.style.width=cur.s+'px';av.style.height=cur.s*1.175+'px';
+ av.style.transform='translate('+(cur.x-cur.s/2)+'px,'+(cur.y-cur.s*1.175/2)+'px) rotate('+rot.toFixed(2)+'deg)';
+ av.style.opacity=op;
+ // eyes follow mouse
+ var cx=cur.x,cy=cur.y-cur.s*0.1,dx=(mx-cx),dy=(my-cy),d=Math.sqrt(dx*dx+dy*dy)||1,m=Math.min(1,d/260);
+ var ex=dx/d*m*6.5,ey=dy/d*m*4.5;px+=(ex-px)*0.25;py+=(ey-py)*0.25;
+ pups.forEach(function(p){p.style.transform='translate('+px.toFixed(2)+'px,'+py.toFixed(2)+'px)';});
+ var hx=dx/d*m*5,hy=dy/d*m*3,hr=dx/d*m*3;
+ head.style.transform='translate('+hx.toFixed(2)+'px,'+hy.toFixed(2)+'px) rotate('+hr.toFixed(2)+'deg)';head.style.transformOrigin='200px 330px';
+ body.style.transform='translate('+(hx*0.3).toFixed(2)+'px,0)';
+ // blink
+ if(t>nextBlink){blink=1;nextBlink=t+2200+Math.random()*3000;}
+ if(blink>0){blink-=0.12;}
+ var sc=blink>0?Math.max(0.08,Math.abs(blink-0.5)*2):0;
+ lids.forEach(function(l){l.style.transformOrigin='center top';l.style.transformBox='fill-box';l.style.transform='scaleY('+(blink>0?(1-Math.abs(blink-0.5)*2):0).toFixed(2)+')';});
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+var D='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/',S='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/';
+function d(n){return D+n+'/'+n+'-original.svg'}
+function s(n,c){return S+n+'.svg'+(c?'#'+c:'')}
+var M=[['pyspark',d('apachespark')],['spark',d('apachespark')],['kafka',d('apachekafka')],['nifi',s('apachenifi')],['hdfs',d('hadoop')],['hadoop',d('hadoop')],['hive',s('apachehive')],['power bi',s('powerbi')],['airflow',d('apacheairflow')],['docker',d('docker')],['git',d('git')],['python',d('python')],['mariadb',d('mariadb')],['mysql',d('mysql')],['sql',d('postgresql')],['snowflake',s('snowflake')],['databricks',s('databricks')],['minio',s('minio')],['streamlit',d('streamlit')],['github',d('github')],['scikit',d('scikitlearn')],['next',d('nextjs')],['mlflow',s('mlflow')],['telegram',s('telegram')],['gemini',s('googlegemini')],['n8n',s('n8n')],['dbt',s('dbt')],['aws',s('amazonaws')],['azure',s('microsoftazure')],['flink',s('apacheflink')],['airbyte',s('airbyte')],['fivetran',s('fivetran')],['pytest',d('pytest')],['xgboost',s('xgboost')]];
+function ic(t){t=t.toLowerCase();for(var i=0;i<M.length;i++)if(t.indexOf(M[i][0])>-1)return M[i][1];return null}
+function mk(u){var i=document.createElement('img');i.src=u;i.alt='';i.loading='lazy';i.className='lg';i.onerror=function(){i.remove()};return i}
+document.querySelectorAll('.chips span,.ops b').forEach(function(e){var u=ic(e.textContent);if(u)e.insertBefore(mk(u),e.firstChild)});
+document.querySelectorAll('.skill-card p').forEach(function(p){var t=p.textContent;var parts=t.split(/,\s*/);if(parts.length<2&&!ic(t))return;var w=document.createElement('div');w.className='chips sk';parts.forEach(function(x){var sp=document.createElement('span');sp.textContent=x;var u=ic(x);if(u)sp.insertBefore(mk(u),sp.firstChild);w.appendChild(sp)});p.replaceWith(w)});
+document.querySelectorAll('.proj-grid .tag, .proj-grid .tags span, .project-card .tags span').forEach(function(e){var u=ic(e.textContent);if(u&&!e.querySelector('img'))e.insertBefore(mk(u),e.firstChild)});
+var mq=document.getElementById('mq');if(mq){var L=['apachekafka','apachespark','hadoop','apacheairflow','docker','git','python','mariadb','streamlit','github'].map(d).concat([s('apachenifi'),s('apachehive'),s('powerbi'),s('snowflake'),s('databricks'),s('minio')]);var h='';L.concat(L).forEach(function(u){h+='<img class="lg2" alt="" src="'+u+'">'});mq.innerHTML='<div class="mqt">'+h+'</div>'}
 })();
 </script>
 </body>
