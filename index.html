@@ -256,7 +256,27 @@
             .info-grid { grid-template-columns: 1fr; }
             .project-card { flex-direction: column; padding: 1.5rem; }
         }
-    </style>
+            .exp-item .timeline-date { margin-bottom: 0.2rem; }
+        .exp-item h4 { color: var(--warm-beige); font-size: 1.1rem; }
+        .exp-item .org { color: var(--accent-gold); font-size: 0.95rem; margin-bottom: 0.6rem; }
+        .exp-item ul { margin-left: 1.2rem; color: var(--text-dim); font-size: 0.95rem; }
+        .exp-item li { margin-bottom: 0.3rem; }
+        .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+        .proj-grid .project-card { flex-direction: column; margin-bottom: 0; gap: 0.5rem; padding: 2rem; height: 100%; }
+        .proj-grid .project-card h3 { color: var(--accent-gold); font-size: 1.15rem; }
+        .proj-grid .project-card .project-tags { margin: 0.8rem 0; }
+        .proj-grid .project-card p { color: var(--text-dim); font-size: 0.95rem; flex: 1; }
+        .proj-grid .project-card .btn { align-self: flex-start; margin-top: 1rem; padding: 0.5rem 1.4rem; font-size: 0.85rem; }
+        .sub-title { text-align: center; color: var(--warm-beige); margin: 0 0 2rem; font-size: 1.4rem; }
+        .cert-list { max-width: 800px; margin: 0 auto; list-style: none; }
+        .cert-list li { background: var(--secondary-bg); border-left: 4px solid var(--accent-gold); padding: 1rem 1.4rem; border-radius: 0 12px 12px 0; margin-bottom: 0.8rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        .cert-list span { color: var(--accent-gold); font-size: 0.85rem; font-weight: bold; }
+        .skill-card { align-items: flex-start; text-align: left; }
+        .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn.outline { background: transparent; color: var(--accent-gold); border: 2px solid var(--accent-gold); box-shadow: none; }
+        .btn.outline:hover { background: var(--accent-gold); color: var(--primary-bg); }
+        @media (max-width: 700px) { nav ul { display: none; } section { padding: 6rem 6%; } .hero { padding: 7rem 6% 3rem; } .hero-image img { width: 240px; height: 240px; } .proj-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -264,25 +284,25 @@
         <div class="logo">Mennatullah Mahmoud Saleh</div>
         <ul>
             <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Work</a></li>
-            <li><a href="#courses">Learning</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#courses">Education</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
     <section class="hero">
         <div class="hero-content">
-            <h1>Mennatullah Mahmoud </h1>
-            <h2>Aspiring Data Engineer & AI Specialist</h2>
+            <h1>Mennatullah Mahmoud</h1>
+            <h2>Data Engineer | Big Data Track</h2>
             <p>
-                Aspiring Data Engineer with strong foundations in 
-                <b>SQL, Python, and Data Analysis</b>. 
-                Expert in building AI-driven automation workflows and interactive dashboards using 
-                <b>Power BI</b>. 
-                Currently mastering <b>Azure Data Engineering</b> through Microsoft DEPI Scholarship.
+                Final-year Statistics &amp; Computer Science student at Ain Shams University with hands-on experience from the <b>Samsung Innovation Campus</b> Big Data program. I build batch and real-time pipelines with <b>Python, SQL, Kafka, Spark, HDFS and Hive</b>, and use <b>Power BI</b> and machine learning to solve business problems.
             </p>
-            <a href="#projects" class="btn">View My Portfolio</a>
+            <div class="hero-links">
+                <a href="#projects" class="btn">View My Projects</a>
+                <a href="#contact" class="btn outline">Get In Touch</a>
+            </div>
         </div>
 
         <div class="hero-image-container">
@@ -290,9 +310,9 @@
                 <img src="my-photo.jpg" alt="Mennatullah Mahmoud Saleh">
             </div>
             <div class="photo-socials">
-                <a href="https://www.linkedin.com/in/mennamahmoud119990/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/mennamahmoud9090" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="mailto:mennamahmoud119990@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/mennamahmoud119990/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/mennamahmoud9090" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:mennamahmoud119990@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
     </section>
@@ -302,171 +322,180 @@
         <div class="info-grid">
             <div class="info-card">
                 <h3>Who I Am</h3>
-                <p>
-                    I am a Statistics and Computer Science student at <b>Ain Shams University</b>.
-                    I specialize in designing scalable SQL architectures, data pipeline automation, and transforming raw data into actionable insights.
-                </p>
+                <p>I am a final-year Statistics &amp; Computer Science student (Big Data track) at the <b>Faculty of Science, Ain Shams University</b>, graduating in 2027. I enjoy turning raw data into reliable pipelines and clear insights.</p>
             </div>
             <div class="info-card">
-                <h3>Current Focus</h3>
-                <p>
-                    Deepening my expertise in <b>Azure Data Engineering</b>, cloud-native ETL processes, and Generative AI integration for business automation.
-                </p>
+                <h3>What I'm Looking For</h3>
+                <p>A <b>data engineering internship or graduate role</b> where I can build and operate batch and streaming pipelines, and keep learning from a strong team.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" style="background-color: #120e0c;">
+        <h2 class="section-title"><span>Experience</span></h2>
+        <div class="timeline">
+            <div class="timeline-item exp-item">
+                <div class="timeline-date">July 2026 - October 2026</div>
+                <h4>Big Data Engineer Intern</h4>
+                <div class="org">Samsung Innovation Campus (SIC), Cairo</div>
+                <ul><li>Built batch and streaming pipelines using Python, SQL, Kafka, PySpark, HDFS and Hive.</li><li>Designed Medallion (Bronze/Silver/Gold) workflows and Star Schema warehouses in Hive.</li><li>Completed a team capstone: a synthetic smart-meter data platform using Kafka, MinIO and Docker Compose.</li></ul>
+            </div>
+            <div class="timeline-item exp-item">
+                <div class="timeline-date">July 2026 - August 2026</div>
+                <h4>Observability Intern</h4>
+                <div class="org">EJADA, Cairo</div>
+                <ul><li>Deployed APM agents (AppDynamics, Splunk) across enterprise servers.</li><li>Used MELT data and synthetic monitoring to support system availability and faster troubleshooting.</li></ul>
+            </div>
+            <div class="timeline-item exp-item">
+                <div class="timeline-date">March 2026 - July 2026</div>
+                <h4>AI Content Annotator &amp; Quality Evaluator</h4>
+                <div class="org">Outlier.ai, Remote</div>
+                <ul><li>Evaluated data quality, logical consistency and model outputs for generative AI datasets.</li></ul>
             </div>
         </div>
     </section>
 
     <section id="skills">
-        <h2 class="section-title">Technical <span>Stack</span></h2>
+        <h2 class="section-title">Technical <span>Skills</span></h2>
         <div class="skills-grid">
             <div class="skill-card">
-                <i class="fas fa-database fa-3x"></i>
+                <i class="fas fa-code fa-2x"></i>
+                <h4>Languages</h4>
+                <p>Python, SQL, PySpark, Spark SQL, DAX</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-database fa-2x"></i>
                 <h4>Data Engineering</h4>
-                <p>SQL, Data Modeling, Database Design, ETL Concepts, Data Warehousing Fundamentals.</p>
+                <p>Apache Kafka, Spark Structured Streaming, Apache NiFi, HDFS, Apache Hive, MinIO (S3), Docker, n8n, Git</p>
             </div>
             <div class="skill-card">
-                <i class="fab fa-python fa-3x"></i>
-                <h4>Programming</h4>
-                <p>Python, API Integration, Automation Scripts, OOP, Google Colab.</p>
+                <i class="fas fa-diagram-project fa-2x"></i>
+                <h4>Concepts</h4>
+                <p>Data Modeling (Star Schema, EER), ETL/ELT, Medallion Architecture, Data Cleaning</p>
             </div>
             <div class="skill-card">
-                <i class="fas fa-robot fa-3x"></i>
-                <h4>AI & Automation</h4>
-                <p>Workflow Automation (n8n, Make), Telegram AI Bots, LLM Integration (ChatGPT, Gemini), Gradio AI Apps.</p>
+                <i class="fas fa-chart-column fa-2x"></i>
+                <h4>Analytics, Databases &amp; ML</h4>
+                <p>Power BI, Excel, MySQL, MariaDB, Pandas, scikit-learn, XGBoost, MLflow</p>
             </div>
             <div class="skill-card">
-                <i class="fas fa-brain fa-3x"></i>
-                <h4>Generative AI</h4>
-                <p>Prompt Engineering, Custom GPTs, AI Assistants, NotebookLM Research, AI Translation Systems.</p>
-            </div>
-            <div class="skill-card">
-                <i class="fas fa-cloud fa-3x"></i>
-                <h4>Cloud & BI</h4>
-                <p>Azure, Power BI, DAX, Data Pipelines, Looker Studio AI Dashboards.</p>
+                <i class="fas fa-satellite-dish fa-2x"></i>
+                <h4>Observability</h4>
+                <p>AppDynamics, Splunk, MELT Framework, Synthetic Monitoring</p>
             </div>
         </div>
     </section>
 
     <section id="projects" style="background-color: #120e0c;">
         <h2 class="section-title"><span>Projects</span></h2>
-        
-        <div class="project-card">
-            <div style="flex: 1;">
-                <img src="n8n.png" alt="Real Estate AI Automation" class="project-img-preview">
-                <h3 style="color: var(--accent-gold);">Real Estate AI Customer Agent</h3>
-                <div class="project-tags">
-                    <span>n8n</span>
-                    <span>Google Gemini</span>
-                    <span>Automation</span>
-                    <span>MySQL</span>
-                </div>
+        <div class="proj-grid">
+            <div class="project-card">
+                <h3>ShopPulse Global: Real-Time E-Commerce Pipeline</h3>
+                <div class="project-tags"><span>Kafka</span><span>Spark Streaming</span><span>HDFS</span><span>Hive</span></div>
+                <p>Streaming pipeline from a Python producer to Kafka, Spark Structured Streaming enrichment, Parquet on HDFS and Hive external tables for SQL analytics, with fault-tolerance and recovery for micro-batches.</p>
+                <a href="https://github.com/mennamahmoud9090/shoppulse-realtime-data-pipeline" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> View on GitHub</a>
             </div>
-            <div style="flex: 2;" class="project-description">
-                <p>
-                    <b>Overview:</b><br>
-                    Built an intelligent automation system to handle inquiries 24/7, reducing response lag and capturing high-quality leads.
-                    <br><br>
-                    <b>Key Contributions:</b><br>
-                    • Developed an AI Agent using <b>n8n</b> and <b>Google Gemini</b> for property recommendations.<br>
-                    • Automated data capture from <b>Telegram</b> interactions directly into <b>MySQL</b>.<br>
-                    • Implemented intent filtering for human-like interaction experience.
-                </p>
-                <a href="#" class="btn" style="margin-top: 1.5rem; padding: 0.6rem 1.5rem; font-size: 0.9rem;">
-                    <i class="fas fa-code-branch"></i> View Workflow
-                </a>
+            <div class="project-card">
+                <h3>Smart Energy Intelligence Platform (SIC Graduation Project)</h3>
+                <div class="project-tags"><span>Kafka</span><span>MinIO</span><span>Docker Compose</span><span>Data Contract</span></div>
+                <p>Team capstone: a synthetic smart-meter (AMI) data platform. I contributed the data generator, Kafka publishers and consumers, MinIO/S3 upload and validation, Docker Compose infrastructure and a draft data contract.</p>
+                <a href="https://github.com/mennamahmoud9090/smart-energy-Pipeline" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+            <div class="project-card">
+                <h3>Ride-Sharing Payments &amp; Financial Metrics Pipeline</h3>
+                <div class="project-tags"><span>NiFi</span><span>PySpark</span><span>Hive</span><span>Medallion</span></div>
+                <p>Team project on Medallion architecture: NiFi ingestion of files and a weather API into HDFS, PySpark transformations (net revenue, surge logic) and a Hive Star Schema. I owned data ingestion from sources.</p>
+                <a href="https://github.com/mennamahmoud9090/uber-pipeline-samsung" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+            <div class="project-card">
+                <h3>E-Commerce End-to-End Batch Pipeline</h3>
+                <div class="project-tags"><span>MariaDB</span><span>NiFi</span><span>PySpark</span><span>Star Schema</span></div>
+                <p>Synthetic data in MariaDB, incremental NiFi ingestion to HDFS (Avro), PySpark cleaning and joins, and a Hive Star Schema with sales fact and daily, customer and product aggregates.</p>
+                <a href="https://github.com/mennamahmoud9090/ecommerce-data-pipelinee" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+            <div class="project-card">
+                <h3>Telco Customer Churn Prediction (Orange Digital Center, Grade 99%)</h3>
+                <div class="project-tags"><span>Python</span><span>Power BI</span><span>Logistic Regression</span></div>
+                <p>Analyzed 7,000+ customer records and built a Logistic Regression model (AUC 0.84) tuned for recall. Proposed a retention strategy projected to save $79.6K net (10.6x ROI).</p>
+                <a href="https://github.com/mennamahmoud9090/Customer-Churn" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+            <div class="project-card">
+                <h3>AI Real Estate Customer Service Agent</h3>
+                <div class="project-tags"><span>n8n</span><span>Google Gemini</span><span>Telegram</span><span>MySQL</span></div>
+                <p>A 24/7 n8n workflow with Google Gemini that answers property inquiries on Telegram and stores leads in MySQL.</p>
+                <a href="https://github.com/mennamahmoud9090/AI-Powered-Real-Estate-Customer-Service-Automation" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+            <div class="project-card">
+                <h3>ML Experiment Tracking with MLflow</h3>
+                <div class="project-tags"><span>XGBoost</span><span>MLflow</span><span>scikit-learn</span></div>
+                <p>Trained and compared three XGBoost configurations on California Housing, tracked in MLflow to select the best model.</p>
+                <a href="https://github.com/mennamahmoud9090/mlflow-experiment-tracking" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+            <div class="project-card">
+                <h3>AeroMatrix: Saudia Airlines Observability Architecture</h3>
+                <div class="project-tags"><span>Observability</span><span>MELT</span><span>Synthetic Monitoring</span></div>
+                <p>Observability architecture and synthetic monitoring proof of concept using the MELT framework, built during the EJADA internship.</p>
+                <a href="https://github.com/mennamahmoud9090/saudia-airlines-observability" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> View on GitHub</a>
             </div>
         </div>
-
-        <div class="project-card">
-            <div style="flex: 1;">
+        <h3 class="sub-title">More Projects</h3>
+        <div class="proj-grid">
+            <div class="project-card">
                 <img src="photo.png" alt="Electronics Store Database Preview" class="project-img-preview">
-                <h3 style="color: var(--accent-gold);">Electronics Store Database System</h3>
-                <div class="project-tags">
-                    <span>SQL</span>
-                    <span>Database Design</span>
-                    <span>Normalization</span>
-                    <span>EER Modeling</span>
-                </div>
+                <h3>Electronics Store Database System</h3>
+                <div class="project-tags"><span>SQL</span><span>EER Modeling</span><span>Normalization</span></div>
+                <p>Relational database for an online electronics store covering customers, delivery agents and order tracking, with an EER diagram, 3NF normalization and reporting queries.</p>
+                <a href="https://github.com/mennamahmoud9090/Electronics-Database" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> View on GitHub</a>
             </div>
-            <div style="flex: 2;" class="project-description">
-                <p>
-                    <b>Overview:</b><br>
-                    Designed and developed a relational database for an online electronics store to manage customers, orders, and inventory.
-                    <br><br>
-                    <b>Key Contributions:</b><br>
-                    • Designed an <b>EER Diagram</b> and applied <b>Normalization (3NF)</b>.<br>
-                    • Implemented constraints and relationships using <b>SQL</b>.<br>
-                    • Wrote advanced queries to generate reports on Sales and Inventory.
-                </p>
-                <a href="https://github.com/mennamahmoud9090/Electronics-Database/tree/main" target="_blank" class="btn" style="margin-top: 1.5rem; padding: 0.6rem 1.5rem; font-size: 0.9rem;">
-                    <i class="fab fa-github"></i> View Project
-                </a>
-            </div>
-        </div>
-
-        <div class="project-card">
-            <div style="flex: 1;">
+            <div class="project-card">
                 <img src="p1.png" alt="Sales Dashboard Preview" class="project-img-preview">
-                <h3 style="color: var(--accent-gold);">Sales Performance Dashboard</h3>
-                <div class="project-tags">
-                    <span>Power BI</span>
-                    <span>DAX</span>
-                    <span>Data Cleaning</span>
-                    <span>Visualization</span>
-                </div>
-            </div>
-            <div style="flex: 2;" class="project-description">
-                <p>
-                    <b>Overview:</b><br>
-                    Developed an interactive Power BI dashboard to analyze sales performance and logistics operations.
-                    <br><br>
-                    <b>Key Contributions:</b><br>
-                    • Cleaned and transformed data using <b>Power Query</b>.<br>
-                    • Built a structured <b>data model</b> and calculated measures using <b>DAX</b>.<br>
-                    • Designed interactive visuals for Revenue, Profit Margin, and Trend tracking.
-                </p>
-                <a href="https://github.com/mennamahmoud9090/Sales-Analysis-PowerBI" target="_blank" class="btn" style="margin-top: 1.5rem; padding: 0.6rem 1.5rem; font-size: 0.9rem;">
-                    <i class="fab fa-github"></i> View Project
-                </a>
+                <h3>Sales Performance Dashboard</h3>
+                <div class="project-tags"><span>Power BI</span><span>DAX</span><span>Power Query</span></div>
+                <p>Interactive Power BI dashboard for sales and logistics: cleaned data with Power Query, a structured data model, DAX measures and visuals for revenue, profit margin and trends.</p>
+                <a href="https://github.com/mennamahmoud9090/Sales-Analysis-PowerBI" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> View on GitHub</a>
             </div>
         </div>
     </section>
 
     <section id="courses">
-        <h2 class="section-title">Education & <span>Certifications</span></h2>
-        <div class="timeline">
+        <h2 class="section-title">Education &amp; <span>Certifications</span></h2>
+        <div class="timeline" style="margin-bottom:3rem;">
             <div class="timeline-item">
-                <div class="timeline-date">2023 - 2027</div>
-                <h4>B.Sc. Statistics & Computer Science</h4>
-                <p>Ain Shams University - Focus on Mathematical Statistics & Algorithms.</p>
+                <div class="timeline-date">Sept 2023 - 2027 (expected)</div>
+                <h4>B.Sc. in Statistics &amp; Computer Science (Big Data Track)</h4>
+                <p style="color:var(--text-dim)">Faculty of Science, Ain Shams University</p>
             </div>
             <div class="timeline-item">
-                <div class="timeline-date">Ongoing</div>
-                <h4>Microsoft Data Engineer Scholarship (DEPI)</h4>
-                <p>Mastering Azure Data Factory, Databricks, and Synapse Analytics.</p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">2025 - 2026</div>
-                <h4>AI Ambassadors & Leadership (NTI)</h4>
-                <p>Advanced training in ML, Deep Learning, and Generative AI (80+ Hours).</p>
+                <div class="timeline-date">March 2024 - Sept 2025</div>
+                <h4>Vice Head, American Chemical Society Student Activity</h4>
+                <p style="color:var(--text-dim)">Ain Shams University. Co-led workshops for 20+ members and managed event planning and execution.</p>
             </div>
         </div>
+        <ul class="cert-list">
+            <li>Microsoft Data Engineer, AI &amp; Data Science Program, DEPI<span>June 2026</span></li>
+            <li>Data Science &amp; Machine Learning Program, GCI World 2026, Matsuo Laboratory, The University of Tokyo<span>July 2026</span></li>
+            <li>AI &amp; Data Analytics Scholarship, Orange Digital Center Egypt with Global Knowledge<span>May 2026</span></li>
+            <li>AI Ambassadors: Foundational &amp; Advanced, National Telecommunication Institute<span>March 2026</span></li>
+            <li>Database Fundamentals, ITI<span>Feb 2026</span></li>
+            <li>Python Programming Basics, ITI<span>Jan 2026</span></li>
+            <li>Data Analysis A to Z, Udemy<span>Sept 2025</span></li>
+        </ul>
     </section>
 
     <section id="contact">
         <h2 class="section-title">Get In <span>Touch</span></h2>
         <div style="text-align: center;">
-            <p style="margin-bottom: 2rem; color: var(--text-dim);">Open for internships and collaborative data/AI projects.</p>
+            <p style="margin-bottom: 2rem; color: var(--text-dim);">Open to data engineering internships and graduate roles. Based in Cairo, Egypt. Arabic (native), English (professional working proficiency).</p>
             <a href="mailto:mennamahmoud119990@gmail.com" class="btn">Send Me an Email</a>
             <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 2rem;">
-                <a href="https://www.linkedin.com/in/mennamahmoud119990/" target="_blank" style="color: var(--accent-gold); font-size: 2rem;"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/mennamahmoud9090" target="_blank" style="color: var(--accent-gold); font-size: 2rem;"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/mennamahmoud119990/" target="_blank" rel="noopener" aria-label="LinkedIn" style="color: var(--accent-gold); font-size: 2rem;"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/mennamahmoud9090" target="_blank" rel="noopener" aria-label="GitHub" style="color: var(--accent-gold); font-size: 2rem;"><i class="fab fa-github"></i></a>
             </div>
         </div>
     </section>
 
     <footer style="text-align: center; padding: 2rem; border-top: 1px solid var(--secondary-bg); font-size: 0.9rem; color: var(--text-dim);">
-        &copy; 2026 Mennatullah Mahmoud Saleh | Built with Data Precision & AI.
+        &copy; 2026 Mennatullah Mahmoud Saleh
     </footer>
 
 </body>
