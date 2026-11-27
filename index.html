@@ -628,6 +628,9 @@ section#projects{padding-left:3%!important;padding-right:3%!important}
 .pview .proj-grid .project-card p{flex:none!important}
 .pview .proj-grid .project-card .btn{margin-top:1.2rem}
 .pview .proj-grid .project-card img.project-img-preview[alt^="NiFi"]{object-fit:contain!important;object-position:center;background:#fafafa;width:100%;height:100%}
+
+/* hero: keep all frames decoded and composited so pose swaps never stall */
+.pstage img{will-change:opacity}
 </style>
 </head>
 <body>
@@ -1074,15 +1077,19 @@ function T(f,ms){return setTimeout(f,ms)}
 ps.center.classList.remove('on');ps.open.classList.add('on');cur='open0';
 // intro: closed laptop -> open -> wave -> rest
 ps.open.classList.remove('on');ps.center.classList.add('on');cur='center';
-T(function(){show('open')},800);T(function(){show('wave');say("Hey, it's you!")},2100);T(function(){show('center');lock=false;say('Did I hear something...')},3900);
+var intro=true,tm=[];function endIntro(){if(!intro)return;intro=false;tm.forEach(clearTimeout);show('center');lock=false;say('Did I hear something...')}
+function startIntro(){if(!intro)return;tm.push(T(function(){show('open')},250),T(function(){show('wave');say("Hey, it's you!")},900),T(function(){endIntro()},1900))}
+var imgs=[].slice.call(st.querySelectorAll('img')),dec=Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):0}));
+Promise.race([dec,new Promise(function(r){setTimeout(r,1200)})]).then(startIntro);
 function gaze(e){var r=st.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.33,dx=e.clientX-cx,dy=e.clientY-cy,tx=window.innerWidth*.1,ty=window.innerHeight*.12;
  var h=dx<-tx?'left':dx>tx?'right':'',v=dy<-ty?'up':dy>ty*1.6?'down':'';var n=(v+h)||'center';return n}
-document.addEventListener('mousemove',function(e){if(lock)return;lastMove=Date.now();var hb=hero.getBoundingClientRect();
+function mv(e){if(lock)return;lastMove=Date.now();var hb=hero.getBoundingClientRect();
  if(e.clientY>hb.bottom-window.innerHeight*.08||e.clientY>window.innerHeight*.9){if(!bye){bye=true;show('wave');say('Bye! See you soon.')}return}
  if(bye){bye=false}
  var r=st.getBoundingClientRect();var over=e.clientX>r.left+r.width*.25&&e.clientX<r.right-r.width*.25&&e.clientY>r.top&&e.clientY<r.bottom;
  var g=gaze(e);show(g);say(over?"Hey, it's you!":g==='center'?'Did I hear something...':"What's there?");
- st.style.transform='translateX('+(Math.max(-1,Math.min(1,(e.clientX/window.innerWidth-.5)*2))*10)+'px)'});
+ st.style.transform='translateX('+(Math.max(-1,Math.min(1,(e.clientX/window.innerWidth-.5)*2))*10)+'px)'}
+var pend=null,raf=0;document.addEventListener('mousemove',function(e){if(lock){if(intro)endIntro();else return}pend=e;if(!raf)raf=requestAnimationFrame(function(){raf=0;mv(pend)})},{passive:true});
 document.addEventListener('mouseleave',function(){if(lock)return;bye=true;show('wave');say('Bye! See you soon.')});
 var pb=document.querySelector('.hero-links a');
 if(pb){pb.addEventListener('mouseenter',function(){if(lock)return;show('point');say('Come, take a look.')});pb.addEventListener('mouseleave',function(){if(lock)return;show('center')})}
