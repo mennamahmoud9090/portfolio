@@ -357,6 +357,53 @@
         .act-txt i { color: var(--accent-gold); font-size: 1.6rem; margin-top: .2rem; }
         .act-txt h4 { color: var(--warm-beige); font-size: 1.15rem; margin-bottom: .2rem; }
         .act-txt p { color: var(--text-dim); font-size: .95rem; }
+        @media (min-width: 1200px) {
+            html { font-size: calc(16px + (100vw - 1200px) * 0.012); }
+            body { font-size: 1.1rem; line-height: 1.7; }
+            nav { padding: 1.1rem 7%; }
+            nav ul a { font-size: 1.05rem; }
+            .hero { padding: 0 6%; gap: 4rem; }
+            .hero h1 { font-size: 5rem; }
+            .hero h2 { font-size: 2.1rem; }
+            .hero p { font-size: 1.35rem; max-width: 40rem; line-height: 1.65; }
+            .hero-image img { width: 31rem; height: 31rem; }
+            .hero-image-container { flex: 1.2; }
+            .hero .btn { font-size: 1.15rem; padding: 1rem 2.4rem; }
+            .photo-socials a { width: 3.2rem; height: 3.2rem; font-size: 1.3rem; }
+            section { padding-left: 7%; padding-right: 7%; }
+            .section-title { font-size: 2.6rem; }
+            .info-card p, .timeline-item p, .skill-card p, .project-card p, .exp-item ul, .cert-list li { font-size: 1.1rem; }
+            .info-card h3, .skill-card h4, .exp-item h4 { font-size: 1.35rem; }
+            .timeline, .cert-list { max-width: 56rem; }
+            .proj-grid { grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr)); max-width: 90rem; margin-left: auto; margin-right: auto; }
+            .proj-grid .project-card h3 { font-size: 1.35rem; }
+            .act-grid { max-width: 72rem; }
+            .act-txt h4 { font-size: 1.3rem; } .act-txt p { font-size: 1.05rem; }
+            .pipe { max-width: 78rem; }
+            .track-sub { max-width: 46rem; font-size: 1.15rem; }
+            .track-info { font-size: 1.2rem; }
+        }
+        .stages { max-width: 84rem; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; position: relative; }
+        .stage { position: relative; background: linear-gradient(160deg, #2d241e, #221a15); border: 1px solid rgba(198,142,75,.22); border-radius: 18px; padding: 1.6rem 1.3rem 1.4rem; transition: transform .3s, border-color .3s, box-shadow .3s; }
+        .stage:hover { transform: translateY(-6px); border-color: var(--accent-gold); box-shadow: 0 16px 34px rgba(0,0,0,.5); }
+        .stage:not(:last-child)::after { content: ""; position: absolute; top: 3.1rem; right: -1.4rem; width: 1.4rem; height: 2px; background: linear-gradient(90deg, rgba(198,142,75,.2), #f0c987, rgba(198,142,75,.2)); background-size: 200% 100%; animation: flowline 2s linear infinite; }
+        @keyframes flowline { to { background-position: -200% 0; } }
+        .stage-ic { width: 3.4rem; height: 3.4rem; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: rgba(198,142,75,.14); color: var(--accent-gold); font-size: 1.5rem; margin-bottom: 1rem; }
+        .stage-n { position: absolute; top: 1.2rem; right: 1.3rem; font-weight: 800; font-size: 1.5rem; color: rgba(198,142,75,.25); }
+        .stage h3 { color: var(--warm-beige); font-size: 1.3rem; }
+        .stage-sub { color: var(--accent-gold); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; margin: .15rem 0 .7rem; }
+        .stage p { color: var(--text-dim); font-size: .98rem; margin-bottom: 1rem; }
+        .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .chips span { background: rgba(198,142,75,.12); color: var(--warm-beige); border: 1px solid rgba(198,142,75,.25); border-radius: 999px; padding: .2rem .7rem; font-size: .85rem; }
+        .ops { max-width: 84rem; margin: 1.8rem auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; background: #2d241e; border: 1px solid rgba(198,142,75,.22); border-radius: 14px; padding: 1.1rem 1.5rem; }
+        .ops i { color: var(--accent-gold); font-size: 1.3rem; }
+        .ops span { color: var(--warm-beige); font-weight: 700; margin-right: .5rem; }
+        .ops b { font-weight: 500; font-size: .92rem; color: var(--warm-beige); background: rgba(198,142,75,.12); border: 1px solid rgba(198,142,75,.25); border-radius: 999px; padding: .2rem .8rem; }
+        @media (max-width: 1100px) { .stages { grid-template-columns: repeat(2, 1fr); } .stage:not(:last-child)::after { display: none; } }
+        @media (max-width: 600px) { .stages { grid-template-columns: 1fr; } }
+        @media (min-width: 1200px) { .hero h1 { font-size: 4.4rem; } .hero p { font-size: 1.25rem; } .hero { padding-top: 4rem; } .stages, .ops { max-width: 80rem; } }
+        @media (min-width: 1200px) { .hero { padding-top: 5rem; padding-bottom: 2rem; } .hero h1 { font-size: 4.1rem; } .hero h2 { font-size: 1.9rem; margin-bottom: 1.2rem; } .hero p { font-size: 1.2rem; margin-bottom: 1.6rem; } .hero-image img { width: 29rem; height: 29rem; } }
+        .act-card img[alt^="ACS"] { object-fit: contain; aspect-ratio: 1200 / 1092; }
 </style>
 </head>
 <body>
@@ -416,10 +463,51 @@
     </section>
 
     <section id="track">
-        <h2 class="section-title">Data Engineering <span>Track</span></h2>
-        <p class="track-sub">The path data takes in the pipelines I build. Hover a stage to see what it does.</p>
-        <div class="pipe"><svg viewBox="0 0 1100 210" role="img" aria-label="Data engineering pipeline: Ingest, Kafka, Spark, HDFS or MinIO, Hive or Snowflake, Power BI"><path class="flow" d="M170 105 H200"/><path class="flow" d="M350 105 H380"/><path class="flow" d="M530 105 H560"/><path class="flow" d="M710 105 H740"/><path class="flow" d="M890 105 H920"/><g class="node" data-info="Ingest: Batch and event sources feed the platform."><rect x="20" y="60" width="150" height="90" rx="14"/><text class="t1" x="95" y="100">Ingest</text><text class="t2" x="95" y="122">Files, APIs, DBs</text></g><g class="node" data-info="Kafka: Publishers and consumers move events in real time."><rect x="200" y="60" width="150" height="90" rx="14"/><text class="t1" x="275" y="100">Kafka</text><text class="t2" x="275" y="122">Streaming</text></g><g class="node" data-info="Spark: PySpark and Structured Streaming clean and transform data."><rect x="380" y="60" width="150" height="90" rx="14"/><text class="t1" x="455" y="100">Spark</text><text class="t2" x="455" y="122">Processing</text></g><g class="node" data-info="HDFS / MinIO: Raw and curated data lands in a data lake."><rect x="560" y="60" width="150" height="90" rx="14"/><text class="t1" x="635" y="100">HDFS / MinIO</text><text class="t2" x="635" y="122">Storage</text></g><g class="node" data-info="Hive / Snowflake: Modeled tables for fast SQL analytics."><rect x="740" y="60" width="150" height="90" rx="14"/><text class="t1" x="815" y="100">Hive / Snowflake</text><text class="t2" x="815" y="122">Warehouse</text></g><g class="node" data-info="Power BI: Dashboards and ML turn data into decisions."><rect x="920" y="60" width="150" height="90" rx="14"/><text class="t1" x="995" y="100">Power BI</text><text class="t2" x="995" y="122">Insights</text></g><path id="mp" d="M20 105 H1070" fill="none"/><circle class="dot" r="5" cy="0"><animateMotion dur="7s" begin="0s" repeatCount="indefinite"><mpath href="#mp"/></animateMotion></circle><circle class="dot" r="5" cy="0"><animateMotion dur="7s" begin="-2s" repeatCount="indefinite"><mpath href="#mp"/></animateMotion></circle><circle class="dot" r="5" cy="0"><animateMotion dur="7s" begin="-4s" repeatCount="indefinite"><mpath href="#mp"/></animateMotion></circle><circle class="dot" r="5" cy="0"><animateMotion dur="7s" begin="-6s" repeatCount="indefinite"><mpath href="#mp"/></animateMotion></circle><text x="550" y="195" text-anchor="middle" fill="#a89a8e" font-size="12" font-family="Segoe UI, Arial">Orchestrated with Airflow and containerized with Docker</text></svg></div>
-        <div class="track-info" id="track-info">Hover a stage to learn more.</div>
+        <h2 class="section-title">Data Engineering <span>Pipeline</span></h2>
+        <p class="track-sub">How data moves through the platforms I build, from source to dashboard.</p>
+        <div class="stages">
+            <div class="stage">
+                <div class="stage-ic"><i class="fas fa-cloud-arrow-down"></i></div>
+                <div class="stage-n">01</div>
+                <h3>Sources</h3>
+                <div class="stage-sub">Data in</div>
+                <p>CSV and JSON files, REST APIs, MariaDB, weather API</p>
+                <div class="chips"><span>Files</span><span>APIs</span><span>MariaDB</span></div>
+            </div>
+            <div class="stage">
+                <div class="stage-ic"><i class="fas fa-bolt"></i></div>
+                <div class="stage-n">02</div>
+                <h3>Ingestion</h3>
+                <div class="stage-sub">Batch and streaming</div>
+                <p>Event streams and incremental loads into the lake</p>
+                <div class="chips"><span>Kafka</span><span>NiFi</span></div>
+            </div>
+            <div class="stage">
+                <div class="stage-ic"><i class="fas fa-gears"></i></div>
+                <div class="stage-n">03</div>
+                <h3>Processing</h3>
+                <div class="stage-sub">Clean and transform</div>
+                <p>Batch jobs and real-time micro-batches</p>
+                <div class="chips"><span>PySpark</span><span>Spark SQL</span><span>Structured Streaming</span></div>
+            </div>
+            <div class="stage">
+                <div class="stage-ic"><i class="fas fa-warehouse"></i></div>
+                <div class="stage-n">04</div>
+                <h3>Storage</h3>
+                <div class="stage-sub">Lake and warehouse</div>
+                <p>Raw to curated layers, Star Schema models</p>
+                <div class="chips"><span>HDFS</span><span>MinIO</span><span>Hive</span><span>Snowflake</span></div>
+            </div>
+            <div class="stage">
+                <div class="stage-ic"><i class="fas fa-chart-pie"></i></div>
+                <div class="stage-n">05</div>
+                <h3>Serving</h3>
+                <div class="stage-sub">Insights</div>
+                <p>Dashboards and models for decisions</p>
+                <div class="chips"><span>Power BI</span><span>Streamlit</span><span>ML</span></div>
+            </div>
+        </div>
+        <div class="ops"><i class="fas fa-diagram-project"></i><span>Orchestration and delivery</span><b>Airflow</b><b>Docker</b><b>Git</b><b>Medallion (Bronze / Silver / Gold)</b></div>
     </section>
 
     <section id="experience" style="background-color: #120e0c;">
@@ -633,7 +721,7 @@ function onScroll(){ var h = document.documentElement; prog.style.width = (h.scr
   links.forEach(function(a){ a.classList.toggle('active', a === cur); }); }
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 // reveal on scroll
-var rv = [].slice.call(document.querySelectorAll('.section-title, .info-card, .timeline-item, .skill-card, .project-card, .cert-list li, .act-card, .pipe, .track-sub'));
+var rv = [].slice.call(document.querySelectorAll('.section-title, .info-card, .timeline-item, .skill-card, .project-card, .cert-list li, .act-card, .stage, .ops, .track-sub'));
 rv.forEach(function(el, k){ el.classList.add('reveal'); el.style.setProperty('--d', ((k % 4) * 90) + 'ms'); });
 if ('IntersectionObserver' in window && !RM) { var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold: .12});
   rv.forEach(function(el){ io.observe(el); }); } else { rv.forEach(function(el){ el.classList.add('in'); }); }
@@ -659,10 +747,6 @@ function draw(){ ctx.clearRect(0,0,cv.width,cv.height);
     var mx = p.x-mouse.x, my = p.y-mouse.y; if (mx*mx+my*my < 30000) { ctx.strokeStyle='rgba(240,201,135,.45)'; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); } }
   if (!RM) requestAnimationFrame(draw); }
 draw();
-// pipeline: hover info
-var info = document.getElementById('track-info');
-document.querySelectorAll('.pipe .node').forEach(function(n){ n.addEventListener('mouseenter', function(){ info.textContent = n.getAttribute('data-info'); n.classList.add('hot'); });
-  n.addEventListener('mouseleave', function(){ n.classList.remove('hot'); }); });
 })();
 </script>
 
